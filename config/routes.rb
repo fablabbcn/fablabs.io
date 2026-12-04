@@ -37,7 +37,7 @@ Rails.application.routes.draw do
 
     get "verify_email(/:id)", to: "users#verify_email", as: "verify_email"
 
-    %w(tos privacy-policy cookie-policy about choose_locale country_guess).each do |action|
+    %w(tos privacy-policy cookie-policy about choose_locale country_guess fftransfer).each do |action|
       underscored = action.underscore
       get action => "static##{underscored}", as: underscored
     end

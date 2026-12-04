@@ -22,6 +22,7 @@ class StaticController < ApplicationController
   def cookie_policy; end
   def privacy_policy; end
   def tos; end
+  def fftransfer; end
 
   def country_guess
     render plain: (current_country ? "I think you are in #{current_country}" : "I don't know where you are")
