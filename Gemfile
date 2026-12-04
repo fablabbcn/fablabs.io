@@ -72,6 +72,8 @@ gem 'jsbundling-rails'
 gem 'cssbundling-rails' # used by ActiveAdmin (Tailwind CSS build)
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem 'importmap-rails'   # used by ActiveAdmin (admin JS via importmap)
+# Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
+gem "turbo-rails"
 gem 'csv'
 gem 'timezone'#, '~> 1.0'
 gem 'workflow-activerecord', '~> 6.0' # https://github.com/geekq/workflow-activerecord
