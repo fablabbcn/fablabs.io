@@ -120,6 +120,13 @@ class UsersController < ApplicationController
     end
   end
 
+  def destroy
+    @user = current_user
+    session.delete(:user_id)
+    @user.destroy
+    redirect_to root_url, flash: { success: 'Your account has been deleted' }
+  end
+
 private
 
   def user_params
