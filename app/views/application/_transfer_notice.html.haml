@@ -1,0 +1,9 @@
+- if current_page?(fftransfer_path)
+  - # no banner on the info page itself
+- else
+  .ff-transfer-banner.alert.alert-primary.mb-0.text-center.rounded-0{role: "alert"}
+    = link_to fftransfer_path, class: "alert-link" do
+      = icon "fa-solid", "bullhorn", class: "mr-1"
+      Notice: fablabs.io is being transferred to the Fab Foundation
+      &mdash;
+      read more

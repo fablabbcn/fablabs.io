@@ -1,3 +1,4 @@
+= render "application/transfer_notice"
 = render "application/please_verify" if current_user and current_user.unverified?
 %nav.navbar.navbar-custom.navbar-expand-lg{:role => "navigation"}
   .container-fluid
