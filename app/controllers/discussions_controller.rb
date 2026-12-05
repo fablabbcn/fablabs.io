@@ -14,7 +14,7 @@ class DiscussionsController < ApplicationController
     if @discussion.save
       redirect_to @discussable, notice: "Discussion Created"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

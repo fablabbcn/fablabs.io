@@ -19,7 +19,7 @@ class SessionsController < ApplicationController
       user.update!(current_sign_in_ip: request.remote_ip)
     else
       flash.now[:error] = t("shared.invalid_email_or_password")
-      render "new"
+      render "new", status: :unprocessable_entity
     end
   end
 

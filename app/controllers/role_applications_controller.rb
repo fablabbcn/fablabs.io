@@ -14,7 +14,7 @@ class RoleApplicationsController < ApplicationController
     if @role_application.save
       redirect_to lab_path(@lab), notice: "You have applied"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

@@ -43,11 +43,11 @@ class RecoveriesController < ApplicationController
         @recovery.destroy!
         redirect_to root_path, flash: { success: 'Password reset' }
       else
-        render :show
+        render :show, status: :unprocessable_entity
       end
     else
       flash.now[:error] = "Password can't be blank"
-      render :show
+      render :show, status: :unprocessable_entity
     end
   end
 

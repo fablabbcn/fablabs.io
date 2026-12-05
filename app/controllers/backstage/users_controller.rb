@@ -20,7 +20,7 @@ class Backstage::UsersController < Backstage::BackstageController
     if @user.update user_params
       redirect_to backstage_users_path, notice: "User updated"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

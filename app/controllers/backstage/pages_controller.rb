@@ -15,7 +15,7 @@ class Backstage::PagesController < Backstage::BackstageController
     if @page.save
       redirect_to [:edit, :backstage, @page], notice: 'Page created'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -28,7 +28,7 @@ class Backstage::PagesController < Backstage::BackstageController
     if @page.update(page_params)
       redirect_to [:edit, :backstage, @page], notice: 'Page updated'
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

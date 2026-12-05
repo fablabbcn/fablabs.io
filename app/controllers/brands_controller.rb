@@ -13,7 +13,7 @@ class BrandsController < ApplicationController
     if @brand.save
       redirect_to new_machine_url, notice: "Brand Created"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

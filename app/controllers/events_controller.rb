@@ -38,7 +38,7 @@ class EventsController < ApplicationController
       # track_activity @event, current_user
       redirect_to [@event.lab,@event], notice: "Event Updated"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -51,7 +51,7 @@ class EventsController < ApplicationController
       track_activity @event, current_user
       redirect_to [@event.lab,@event], notice: "Event Created"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 

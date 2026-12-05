@@ -22,7 +22,7 @@ class EmployeesController < ApplicationController
       AdminMailer.employee_applied(@employee.id).deliver_now
       redirect_to lab_url(@lab), notice: "Thank you for applying"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -33,7 +33,7 @@ class EmployeesController < ApplicationController
       track_activity @employee, @employee.user
       redirect_to lab_employees_url(@employee.lab), notice: "Employee updated"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

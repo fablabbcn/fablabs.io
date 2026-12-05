@@ -20,7 +20,7 @@ class AcademicsController < ApplicationController
       track_activity @academic, @academic.user
       redirect_to lab_url(@lab), notice: "Thank you for applying"
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -31,7 +31,7 @@ class AcademicsController < ApplicationController
       # track_activity @employee, @employee.user
       redirect_to lab_url(@academic.lab), notice: "academic updated"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

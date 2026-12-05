@@ -42,7 +42,7 @@ class ProjectsController < ApplicationController
       track_activity @project
       redirect_to projects_path, notice: "Thanks for adding your project."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -58,7 +58,7 @@ class ProjectsController < ApplicationController
       track_activity @project
       redirect_to project_url(@project), notice: "Project was successfully updated"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
 
   end

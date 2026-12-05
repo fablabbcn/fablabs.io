@@ -8,7 +8,7 @@
     = employee.current_state
 
     = link_to "Edit", edit_employee_path(employee), class: 'button tiny'
-    = link_to "Remove", employee, method: :delete, class: 'button tiny alert'
+    = link_to "Remove", employee, class: 'button tiny alert', data: { turbo_method: :delete }
 
     - employee.current_state.events.keys.each do |event|
       = button_to event.capitalize, {controller: 'employees', action: event, id: employee.id }, method: :patch, class: 'button tiny'

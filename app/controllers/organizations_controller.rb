@@ -18,7 +18,7 @@ class OrganizationsController < ApplicationController
     if @organization.save
       redirect_to organization_path(@organization), notice: 'Organization created'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -35,7 +35,7 @@ class OrganizationsController < ApplicationController
     if @organization.update(organization_params)
       redirect_to organization_path(@organization), notice: 'Organization updated'
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

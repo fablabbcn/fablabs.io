@@ -33,7 +33,7 @@ class UsersController < ApplicationController
         redirect_to root_path, flash: { success: t("shared.success_sign_up") }
       end
     else
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 
@@ -59,7 +59,7 @@ class UsersController < ApplicationController
       end
       redirect_to root_url, flash: { success: 'Settings updated' }
     else
-      render 'edit'
+      render 'edit', status: :unprocessable_entity
     end
   end
 
@@ -75,11 +75,11 @@ class UsersController < ApplicationController
       if @user.update change_password_params
         redirect_to root_url, flash: {success: 'Password updated successfully'} 
       else
-          render 'change_password'
+          render 'change_password', status: :unprocessable_entity
       end
     else
       @user.errors.add(:password_confirmation, "Passwords do not match")
-      render 'change_password'
+      render 'change_password', status: :unprocessable_entity
     end
   end
 

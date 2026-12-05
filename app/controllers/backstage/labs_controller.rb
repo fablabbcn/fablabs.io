@@ -29,7 +29,7 @@ class Backstage::LabsController < Backstage::BackstageController
     if @lab.update(lab_params)
       redirect_to backstage_labs_path, notice: "Lab updated"
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -66,7 +66,7 @@ class Backstage::LabsController < Backstage::BackstageController
         redirect_to backstage_labs_path, notice: "Lab #{verbed.tr('_', ' ')}"
       end
     else
-      render :edit_request_more_info
+      render :edit_request_more_info, status: :unprocessable_entity
     end
   end
 

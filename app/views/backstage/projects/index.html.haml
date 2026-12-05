@@ -30,12 +30,12 @@
                   = project.visibility.capitalize
 
                   - if project.visible?
-                    = "(#{link_to 'Hide', backstage_project_hidden_path(project.id), method: :patch})".html_safe
+                    = "(#{link_to 'Hide', backstage_project_hidden_path(project.id), data: { turbo_method: :patch }})".html_safe
                   - elsif project.hidden?
-                    = "(#{link_to 'Make visible', backstage_project_visible_path(project.id), method: :patch})".html_safe
+                    = "(#{link_to 'Make visible', backstage_project_visible_path(project.id), data: { turbo_method: :patch }})".html_safe
                 %td
                   - if current_user.has_role? :superadmin
                     = link_to 'Delete', backstage_project_path(project.id),
-                      method: :delete, data: { confirm: 'Are you sure?' }
+                      data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }
 
         = paginate @projects, theme: 'twitter-bootstrap-4', nav_class: "m-auto pt-3"

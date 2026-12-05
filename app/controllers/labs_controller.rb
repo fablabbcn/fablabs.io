@@ -74,7 +74,7 @@ class LabsController < ApplicationController
     else
       # @lab.employees.build if @lab.employees.empty?
       @lab.links.build
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -113,7 +113,7 @@ class LabsController < ApplicationController
       redirect_to lab_url(@lab), notice: 'Lab was successfully updated'
     else
       @lab.links.build
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 

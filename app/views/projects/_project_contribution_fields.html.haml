@@ -11,7 +11,7 @@
         - if c.contributor.present?
           %li
             %span
-              = link_to icon('times'), contribution_path(c), method: :delete
+              = link_to icon('times'), contribution_path(c), data: { turbo_method: :delete }
               = image_tag c.contributor.avatar_url, class: 'avatar tiny'
 
 .col-lg-8
