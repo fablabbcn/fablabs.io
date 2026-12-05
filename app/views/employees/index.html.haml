@@ -18,7 +18,7 @@
             %th{colspan: 100} Actions
 
         - @lab.employees.order('id DESC').each do |employee|
-          %tr
+          %tr{class: employee.unverified? ? 'bg-warning' : ''}
             %td
               .user
                 %strong= link_to employee.user, employee.user
