@@ -14,9 +14,9 @@
             .col-lg-3= f.input :user_email_cont, label: 'Email'
           .row
             .col-lg-3
-              = f.input :user_country_code_eq, as: 'country', label: 'Country', iso_codes: true, include_blank: 'ALL'
+              = f.input :user_country_code_eq, as: 'country', label: 'User Country', iso_codes: true, include_blank: 'ALL'
             .col-lg-3
-              = f.input :user_workflow_state_eq, collection: User.workflow_spec.state_names, label: "State", include_blank: 'ALL'
+              = f.input :workflow_state_eq, collection: Employee.workflow_spec.state_names, label: "Employee State", include_blank: 'ALL'
             .col-lg-3
               = f.input :lab_name_or_lab_slug_cont, label: "Lab name or slug"
             .col-lg-3.m-auto.text-right
@@ -33,6 +33,7 @@
             %th Role
             %th Lab
             %th Applied
+            %th State
         %tbody
           - @employees.each do |employee|
             - if employee.user.present?
@@ -42,5 +43,6 @@
                 %td= employee.job_title
                 %td= link_to employee.lab, employee.lab
                 %td= employee.created_at.to_fs(:db)
+                %td= employee.workflow_state
 
       = paginate @employees, theme: 'twitter-bootstrap-4', nav_class: "m-auto pt-3"
