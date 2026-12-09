@@ -46,15 +46,13 @@ class UsersController < ApplicationController
     @user = current_user
     authorize_action_for @user
     email_changed = (@user.email != user_params[:email])
-    if email_changed
-      if ENV['MAILCHIMP_ENABLED'] == true
-        @client = MailchimpService::Client.instance
-        @client.unsubscribe(@user)
-      end
-    end
     if @user.update user_params
       if email_changed
           UserMailer.verification(@user.id).deliver_now
+          if mailchimp_enabled?
+            @client = MailchimpService::Client.instance
+            @client.unsubscribe(@user)
+          end
         @user.unverify!
       end
       redirect_to root_url, flash: { success: 'Settings updated' }
@@ -94,7 +92,7 @@ class UsersController < ApplicationController
       @user = User.with_unverified_state.find_by!(email_validation_hash: params[:id])
       if @user.verify!
         # cookies.permanent[:user_id] = { value: @user.id, domain: '.fablabs.dev' }
-        if ENV['MAILCHIMP_ENABLED']
+        if mailchimp_enabled?
           @client = MailchimpService::Client.instance
           @client.subscribe(@user)
         end
@@ -124,6 +122,9 @@ class UsersController < ApplicationController
     @user = current_user
     session.delete(:user_id)
     @user.destroy
+    if mailchimp_enabled?
+      MailchimpService::Client.instance.unsubscribe(@user)
+    end
     redirect_to root_url, flash: { success: 'Your account has been deleted' }
   end
 

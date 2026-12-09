@@ -96,6 +96,10 @@ private
     current_user.created_activities.create action: action, trackable: trackable, actor: actor
   end
 
+  def mailchimp_enabled?
+    ENV['MAILCHIMP_API_KEY'].present?
+  end
+
   def sentry_user_context
     Sentry.set_user(email: current_user.email, id: current_user.id) if current_user
   end
