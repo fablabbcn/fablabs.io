@@ -1,6 +1,6 @@
 - title "Sign in"
 .container
-  = form_tag sessions_path do
+  = form_tag sessions_path, data: { turbo: "false" } do
     %fieldset.signinpanel
       .text-large Welcome to fablabs.io
       %h5
