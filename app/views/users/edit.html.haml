@@ -43,5 +43,9 @@
     = f.submit "Update", class: 'btn btn-primary btn-lg mt-4'
 
 .container.pt-5
-  = title "Delete my user account", id: 'delete'
-  = button_to "Delete account", settings_path, method: :delete, class: 'btn btn-danger', form: { data: { turbo_confirm: "Are you sure you want to DELETE your account?" } }
+  .card
+    .card-body
+      = title "Delete my user account", id: 'delete', class: 'card-title'
+      %p.card-text
+        This will permanently delete your account data from our platform!
+      = button_to "Delete account", settings_path, method: :delete, class: 'btn btn-danger', form: { data: { turbo_confirm: "Are you sure you want to DELETE your account?" } }
