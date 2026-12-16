@@ -51,6 +51,13 @@
         personal information to the greatest extent, but is not subject to GDPR or
         other EU statutes.
 
+      %p
+        If you no longer wish to be part of the platform, you can delete your account by going to your profile settings page:
+
+      %p
+        = link_to settings_path(anchor: 'delete'), class: 'btn btn-default'  do
+          = icon "fa-solid", "cog", "My Profile Settings", class: 'fa-fw'
+
       %h2 Our commitment
 
       %p
