@@ -1,7 +1,7 @@
 class RedirectsController < ApplicationController
   def show
     if @lab = Lab.friendly.find(params[:id]) rescue nil
-      redirect_to lab_path(@lab), status: 302
+      redirect_to lab_path(@lab), status: 301
     else
       raise ActionController::RoutingError.new("Path not found")
     end

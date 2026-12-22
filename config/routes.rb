@@ -177,8 +177,10 @@ Rails.application.routes.draw do
 
     root to: 'static#alt'
 
-    match '*unmatched', to: 'application#error_not_found', via: :all
+    # Redirect any slug which matches a lab (there are requests in logs)
+    get ':id' => 'redirects#show'
 
+    match '*unmatched', to: 'application#error_not_found', via: :all
   end
 
   constraints(ApiSubdomain) do
@@ -199,8 +201,4 @@ Rails.application.routes.draw do
     match '*unmatched', to: 'api/legacy#index', via: [:get, :post, :put]
 
   end
-
-  get ':id' => 'redirects#show'
-
-  get 'projects' => 'redirects#projects'
 end
