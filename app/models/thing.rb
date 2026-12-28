@@ -14,7 +14,7 @@ class Thing < ActiveRecord::Base
   has_many :facilities
   accepts_nested_attributes_for :facilities
   has_many :labs, through: :facilities
-  has_many :links, as: :linkable
+  has_many :links, as: :linkable, dependent: :destroy
 
   has_many :documents, as: :documentable, dependent: :destroy
   accepts_nested_attributes_for :documents
