@@ -51,4 +51,12 @@ class Thing < ActiveRecord::Base
   def self.last_updated_at
     self.select(:updated_at).order('updated_at DESC').first
   end
+
+  def self.ransackable_attributes(auth_object = nil)
+    ["brand_id", "description", "name", "slug", "type", "workflow_state", "created_at", "updated_at"]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    ["brand", "links"]
+  end
 end

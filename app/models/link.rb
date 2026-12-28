@@ -14,4 +14,12 @@ private
     self.url = "http://#{url}" if url.present? and !url.match(/^http/)
   end
 
+  def self.ransackable_attributes(auth_object = nil)
+    ["id", "url", "description", "linkable_id", "linkable_type", "updated_at", "created_at"]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    ["linkable"]
+  end
+
 end
